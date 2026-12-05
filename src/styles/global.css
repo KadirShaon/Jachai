@@ -1,0 +1,96 @@
+/* Design tokens — taken from the Jachai pitch deck: vermillion on warm cream, block-based layout */
+:root {
+  --bg: #f3efe7;
+  --surface: #fbf9f4;
+  --ink: #141414;
+  --muted: #5e5a52;
+  --line: #e2dccf;
+  --brand: #c2441f;
+  --brand-dark: #9f3517;
+  --brand-soft: #f8e3d9;
+  --ok: #1f7a4d;
+  --ok-soft: #dcefe4;
+  --warn: #9a6512;
+  --warn-soft: #f6ead2;
+  --info: #2a5ea8;
+  --info-soft: #dfe8f6;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', 'Hind Siliguri', system-ui, sans-serif;
+  --font-bn: 'Hind Siliguri', var(--font-body);
+
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 24px;
+  --shadow: 0 1px 2px rgb(20 20 20 / 0.05), 0 8px 24px -12px rgb(20 20 20 / 0.18);
+  --shadow-lg: 0 24px 48px -20px rgb(20 20 20 / 0.3);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0 0 0.5em; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+.container { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.narrow { max-width: 720px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.ok { color: var(--ok); }
+.bn { font-family: var(--font-bn); color: var(--muted); margin: -0.25rem 0 0.75rem; }
+.eyebrow { font: 600 0.8rem/1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); margin-bottom: 0.9rem; }
+.eyebrow.light { color: #ffb59a; }
+.sr-only, .sr-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: #fff; padding: 0.5rem 1rem; border-radius: var(--r-sm); z-index: 100; }
+.skip-link:focus { left: 0.5rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.6rem 1.2rem; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform 0.15s var(--ease), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 16px -8px var(--brand); }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-ghost { border-color: var(--line); background: var(--surface); }
+.btn-ghost:hover, .btn-ghost.is-on { border-color: var(--ink); }
+.btn-light { background: #fff; color: var(--brand-dark); }
+.btn-light:hover { background: var(--brand-soft); }
+.btn-text { background: none; border: 0; color: var(--brand); padding: 0.25rem; min-height: 36px; }
+.btn-sm { min-height: 40px; padding: 0.45rem 1rem; font-size: 0.925rem; }
+.btn-lg { min-height: 52px; padding: 0.8rem 1.6rem; font-size: 1.05rem; }
+.btn-block { width: 100%; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--surface); cursor: pointer; transition: border-color 0.2s;
+}
+.icon-btn:hover { border-color: var(--ink); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.chip {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0.35rem 0.9rem; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface); font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.chip.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.grid-3 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
